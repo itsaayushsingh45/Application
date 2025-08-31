@@ -1,0 +1,31 @@
+// app.js
+const express = require("express");
+const app = express();
+const port = 3000;
+
+// Middleware for parsing JSON
+app.use(express.json());
+
+// Home route
+app.get("/", (req, res) => {
+  res.send("<h1>Welcome to My Simple Node.js App 🚀</h1>");
+});
+
+// About route
+app.get("/about", (req, res) => {
+  res.send("<h2>This is a simple app built with Node.js and Express.js.</h2>");
+});
+
+// API route
+app.get("/api/data", (req, res) => {
+  res.json({
+    success: true,
+    message: "Hello from the API!",
+    data: [1, 2, 3, 4, 5],
+  });
+});
+
+// Start server
+app.listen(port, () => {
+  console.log(`✅ Server is running at http://localhost:${port}`);
+});
